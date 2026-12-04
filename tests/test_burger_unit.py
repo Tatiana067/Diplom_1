@@ -44,8 +44,8 @@ class TestBurger:
     @pytest.mark.parametrize(
         "bun_price, ingredient_price, expected_price",
         [
-            (1255.0, 90.0, 2600.0),   # Краторная булка N-200i + Соус Spicy-X
-            (950.0, 424.0, 2324.0),   # Флюоресцентная булка R2-D3 + Биокотлета
+            (1255.0, 90.0, 2600.0),
+            (950.0, 424.0, 2324.0),
         ],
     )
     def test_get_price_bun_and_ingredient_returns_total_price(
