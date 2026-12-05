@@ -42,7 +42,7 @@ class TestBurger:
         assert burger.get_price() == 1900.0
 
     @pytest.mark.parametrize(
-        "bun_price, ingredient_price, expected_price",
+        'bun_price, ingredient_price, expected_price',
         [
             (1255.0, 90.0, 2600.0),
             (950.0, 424.0, 2324.0),
@@ -58,10 +58,10 @@ class TestBurger:
         assert burger.get_price() == expected_price
 
     @pytest.mark.parametrize(
-        "ingredient_type, ingredient_name, expected_type",
+        'ingredient_type, ingredient_name, expected_type',
         [
-            ("SAUCE", "Соус Spicy-X", "sauce"),
-            ("FILLING", "Биокотлета из марсианской Магнолии", "filling"),
+            ('SAUCE', 'Соус Spicy-X', 'sauce'),
+            ('FILLING', 'Биокотлета из марсианской Магнолии', 'filling'),
         ],
     )
     def test_get_receipt_bun_and_ingredient_returns_formatted_receipt(
@@ -72,10 +72,10 @@ class TestBurger:
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
         expected_receipt = (
-            "(==== Флюоресцентная булка R2-D3 ====)\n"
-            f"= {expected_type} {ingredient_name} =\n"
-            "(==== Флюоресцентная булка R2-D3 ====)\n\n"
-            "Price: 1990.0"
+            '(==== Флюоресцентная булка R2-D3 ====)\n'
+            f'= {expected_type} {ingredient_name} =\n'
+            '(==== Флюоресцентная булка R2-D3 ====)\n\n'
+            'Price: 1990.0'
         )
         assert burger.get_receipt() == expected_receipt
 
@@ -83,8 +83,8 @@ class TestBurger:
         self, burger, mock_bun, mock_ingredient
     ):
         mock_filling = Mock()
-        mock_filling.get_type.return_value = "FILLING"
-        mock_filling.get_name.return_value = "Биокотлета из марсианской Магнолии"
+        mock_filling.get_type.return_value = 'FILLING'
+        mock_filling.get_name.return_value = 'Биокотлета из марсианской Магнолии'
         mock_filling.get_price.return_value = 424.0
 
         burger.set_buns(mock_bun)
@@ -92,10 +92,10 @@ class TestBurger:
         burger.add_ingredient(mock_filling)
 
         expected_receipt = (
-            "(==== Флюоресцентная булка R2-D3 ====)\n"
-            "= sauce Соус Spicy-X =\n"
-            "= filling Биокотлета из марсианской Магнолии =\n"
-            "(==== Флюоресцентная булка R2-D3 ====)\n\n"
-            "Price: 2414.0"
+            '(==== Флюоресцентная булка R2-D3 ====)\n'
+            '= sauce Соус Spicy-X =\n'
+            '= filling Биокотлета из марсианской Магнолии =\n'
+            '(==== Флюоресцентная булка R2-D3 ====)\n\n'
+            'Price: 2414.0'
         )
         assert burger.get_receipt() == expected_receipt
