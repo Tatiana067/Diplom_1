@@ -13,16 +13,36 @@
 ## Запуск тестов
 
 1. Установите зависимости:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+pip install -r requirements.txt
+```
 
 2. Запустите тесты:
-   ```bash
-   pytest
-   ```
+```bash
+pytest
+```
 
 3. Сформируйте отчёт о покрытии:
-   ```bash
-   pytest --cov=praktikum.burger --cov-report=html
-   ```
+```bash
+pytest --cov=praktikum --cov-report=html
+```
+
+## Что проверяют тесты
+
+Каждый из 10 тестов в классе `TestBurger` проверяет одну конкретную задачу модели бургера:
+
+### 1. Создание бургера и работа с составом
+1. **`test_init_bun_is_none`** — проверяет, что у нового бургера изначально нет булочки (`None`).
+2. **`test_init_ingredients_is_empty_list`** — проверяет, что список начинок и соусов у нового бургера пустой.
+3. **`test_set_buns_bun_object_sets_bun`** — проверяет, что бургеру можно выбрать булочку, и она сохраняется.
+4. **`test_add_ingredient_ingredient_object_adds_to_ingredients`** — проверяет, что в бургер добавляется новый ингредиент.
+5. **`test_remove_ingredient_valid_index_removes_ingredient`** — добавляет два ингредиента, удаляет первый и проверяет, что остался только второй.
+6. **`test_move_ingredient_valid_indexes_changes_order`** — добавляет два ингредиента, меняет их местами и проверяет, что порядок изменился.
+
+### 2. Подсчёт цены (`get_price`)
+7. **`test_get_price_only_bun_returns_double_bun_price`** — проверяет, что бургер без начинки стоит как две булочки (`950.0 × 2 = 1900.0`).
+8. **`test_get_price_bun_and_ingredient_returns_total_price`** *(2 варианта)* — проверяет на двух разных наборах продуктов, что цена считается правильно: две булочки плюс стоимость ингредиента.
+
+### 3. Печать чека (`get_receipt`)
+9. **`test_get_receipt_bun_and_ingredient_returns_formatted_receipt`** *(2 варианта)* — проверяет шаблон чека с одним ингредиентом (отдельно для соуса и для начинки): есть ли верхняя и нижняя булки, пишется ли тип ингредиента маленькими буквами и верна ли итоговая сумма.
+10. **`test_get_receipt_multiple_ingredients_returns_formatted_receipt`** — проверяет чек с несколькими начинками: все позиции идут по порядку добавления, а в конце указана правильная общая сумма.
