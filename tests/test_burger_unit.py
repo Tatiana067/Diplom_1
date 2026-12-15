@@ -1,6 +1,6 @@
 from unittest.mock import Mock
 import pytest
-
+from data import SAUCE_DATA, FILLING_DATA
 
 class TestBurger:
     def test_init_bun_is_none(self, burger):
@@ -39,7 +39,7 @@ class TestBurger:
 
     def test_get_price_only_bun_returns_double_bun_price(self, burger, mock_bun):
         burger.set_buns(mock_bun)
-        assert burger.get_price() == 1900.0
+        assert burger.get_price() == mock_bun.get_price() * 2
 
     @pytest.mark.parametrize(
         'bun_price, ingredient_price, expected_price',
@@ -60,8 +60,8 @@ class TestBurger:
     @pytest.mark.parametrize(
         'ingredient_type, ingredient_name, expected_type',
         [
-            ('SAUCE', 'Соус Spicy-X', 'sauce'),
-            ('FILLING', 'Биокотлета из марсианской Магнолии', 'filling'),
+            (SAUCE_DATA['type'], SAUCE_DATA['name'], SAUCE_DATA['type'].lower()),
+            (FILLING_DATA['type'], FILLING_DATA['name'], FILLING_DATA['type'].lower()),
         ],
     )
     def test_get_receipt_bun_and_ingredient_returns_formatted_receipt(
@@ -71,11 +71,14 @@ class TestBurger:
         mock_ingredient.get_name.return_value = ingredient_name
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
+
+        bun_name = mock_bun.get_name()
+        expected_price = mock_bun.get_price() * 2 + mock_ingredient.get_price()
         expected_receipt = (
-            '(==== Флюоресцентная булка R2-D3 ====)\n'
+            f'(==== {bun_name} ====)\n'
             f'= {expected_type} {ingredient_name} =\n'
-            '(==== Флюоресцентная булка R2-D3 ====)\n\n'
-            'Price: 1990.0'
+            f'(==== {bun_name} ====)\n\n'
+            f'Price: {expected_price}'
         )
         assert burger.get_receipt() == expected_receipt
 
@@ -83,19 +86,25 @@ class TestBurger:
         self, burger, mock_bun, mock_ingredient
     ):
         mock_filling = Mock()
-        mock_filling.get_type.return_value = 'FILLING'
-        mock_filling.get_name.return_value = 'Биокотлета из марсианской Магнолии'
-        mock_filling.get_price.return_value = 424.0
+        mock_filling.get_type.return_value = FILLING_DATA['type']
+        mock_filling.get_name.return_value = FILLING_DATA['name']
+        mock_filling.get_price.return_value = FILLING_DATA['price']
 
         burger.set_buns(mock_bun)
         burger.add_ingredient(mock_ingredient)
         burger.add_ingredient(mock_filling)
 
+        bun_name = mock_bun.get_name()
+        expected_price = (
+            mock_bun.get_price() * 2
+            + mock_ingredient.get_price()
+            + mock_filling.get_price()
+        )
         expected_receipt = (
-            '(==== Флюоресцентная булка R2-D3 ====)\n'
-            '= sauce Соус Spicy-X =\n'
-            '= filling Биокотлета из марсианской Магнолии =\n'
-            '(==== Флюоресцентная булка R2-D3 ====)\n\n'
-            'Price: 2414.0'
+            f'(==== {bun_name} ====)\n'
+            f'= {mock_ingredient.get_type().lower()} {mock_ingredient.get_name()} =\n'
+            f'= {mock_filling.get_type().lower()} {mock_filling.get_name()} =\n'
+            f'(==== {bun_name} ====)\n\n'
+            f'Price: {expected_price}'
         )
         assert burger.get_receipt() == expected_receipt
